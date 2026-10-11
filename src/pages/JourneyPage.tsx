@@ -179,7 +179,7 @@ const JourneyPage = () => {
                       <input
                         type={q.type}
                         value={(answers[q.id] as string) || ""}
-                        placeholder={q.placeholder}
+                        placeholder={"placeholder" in q ? q.placeholder : undefined}
                         maxLength={60}
                         max={q.type === "date" ? new Date().toISOString().slice(0, 10) : undefined}
                         step={q.id === "babyWeight" ? "0.1" : undefined}
