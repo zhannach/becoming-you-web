@@ -40,7 +40,7 @@ const Index = () => {
               A day-by-day recovery program for new mothers — starting with breath, then gently rebuilding your pelvic floor and deep core.
             </p>
             <Link
-              to="/practitioners"
+              to="/journey"
               className="text-sm font-medium text-foreground tracking-wide hover:underline transition-all duration-200"
             >
               START YOUR JOURNEY →
