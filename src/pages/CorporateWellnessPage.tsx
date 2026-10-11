@@ -3,7 +3,7 @@ import Layout from "@/components/Layout";
 import { Building2, Calendar, TrendingUp, Award } from "lucide-react";
 
 const programs = [
-  { icon: Building2, title: "On-Site Sessions", description: "Bring Thrive to your office. Our practitioners lead yoga, meditation, and movement sessions right in your workspace — no mats or equipment needed." },
+  { icon: Building2, title: "On-Site Sessions", description: "Bring Back to You to your office. Our practitioners lead yoga, meditation, and movement sessions right in your workspace — no mats or equipment needed." },
   { icon: Calendar, title: "Studio Memberships", description: "Give your team discounted access to all five Seattle studios. Bulk membership packages start at groups of 10 with up to 25% savings." },
   { icon: TrendingUp, title: "Wellness Workshops", description: "Half-day and full-day workshops on stress management, ergonomics, mindful leadership, and team resilience. Customized to your company's needs." },
   { icon: Award, title: "Wellness Challenges", description: "Engage your team with 30-day wellness challenges, movement streaks, and friendly competitions — all tracked through our platform." },
@@ -13,7 +13,7 @@ const stats = [
   { value: "87%", label: "of employees report reduced stress" },
   { value: "3.2x", label: "ROI on wellness program investment" },
   { value: "42%", label: "fewer sick days reported" },
-  { value: "50+", label: "companies trust Thrive" },
+  { value: "50+", label: "companies trust Back to You" },
 ];
 
 const CorporateWellnessPage = () => (

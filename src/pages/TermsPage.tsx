@@ -17,13 +17,13 @@ const TermsPage = () => (
         <p className="text-muted-foreground leading-relaxed mb-4">We ask all members to arrive at least 5 minutes before their session. Shoes must be removed in practice spaces. Photography and recording are not permitted during sessions without prior consent. We reserve the right to refuse service to anyone who disrupts the experience of others.</p>
 
         <h2 className="text-xl font-semibold text-foreground mt-8 mb-3">4. Health & Safety</h2>
-        <p className="text-muted-foreground leading-relaxed mb-4">Participation in any Thrive session is at your own risk. We recommend consulting a healthcare provider before beginning any new physical practice. Please inform your practitioner of any injuries, medical conditions, or pregnancy before your session.</p>
+        <p className="text-muted-foreground leading-relaxed mb-4">Participation in any Back to You session is at your own risk. We recommend consulting a healthcare provider before beginning any new physical practice. Please inform your practitioner of any injuries, medical conditions, or pregnancy before your session.</p>
 
         <h2 className="text-xl font-semibold text-foreground mt-8 mb-3">5. Liability</h2>
-        <p className="text-muted-foreground leading-relaxed mb-4">Thrive Wellness Collective is not liable for any personal injury, loss, or damage to personal property that may occur on studio premises. By entering our studios, you assume all risks associated with participation in wellness activities.</p>
+        <p className="text-muted-foreground leading-relaxed mb-4">Back to You is not liable for any personal injury, loss, or damage to personal property that may occur on studio premises. By entering our studios, you assume all risks associated with participation in wellness activities.</p>
 
         <h2 className="text-xl font-semibold text-foreground mt-8 mb-3">6. Gift Cards</h2>
-        <p className="text-muted-foreground leading-relaxed mb-4">Gift cards are non-refundable and have no expiration date. They may be used toward any package, membership, or retail purchase at any Thrive studio location.</p>
+        <p className="text-muted-foreground leading-relaxed mb-4">Gift cards are non-refundable and have no expiration date. They may be used toward any package, membership, or retail purchase at any Back to You studio location.</p>
 
         <h2 className="text-xl font-semibold text-foreground mt-8 mb-3">7. Changes to Terms</h2>
         <p className="text-muted-foreground leading-relaxed mb-4">We reserve the right to update these terms at any time. Members will be notified of significant changes via email. Continued use of our services after changes constitutes acceptance of the updated terms.</p>

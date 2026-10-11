@@ -21,7 +21,7 @@ const Header = () => {
     <header className="sticky top-0 left-0 right-0 z-50 backdrop-blur-md bg-white/90 shadow-sm animate-slide-down">
       <div className="flex justify-between items-center px-6 py-4 max-w-7xl mx-auto">
         <Link to="/" className="text-xl md:text-2xl font-bold text-foreground tracking-tight">
-          Thrive
+          Back to You
         </Link>
 
         <nav className="hidden lg:flex items-center gap-6">
