@@ -84,12 +84,13 @@ const Header = () => {
             >
               Account
             </Link>
-            <button
-              onClick={() => { setMenuOpen(false); openBooking(); }}
+            <Link
+              to="/journey"
+              onClick={() => setMenuOpen(false)}
               className="block w-full bg-terracotta-500 text-white px-6 py-3 rounded-full text-sm font-medium text-center hover:bg-terracotta-600 transition-all"
             >
-              Book a session
-            </button>
+              Start your journey
+            </Link>
           </div>
         </div>
       )}
