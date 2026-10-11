@@ -20,6 +20,7 @@ import PrivacyPage from "./pages/PrivacyPage";
 import DiversityPage from "./pages/DiversityPage";
 import CorporateWellnessPage from "./pages/CorporateWellnessPage";
 import AccountPage from "./pages/AccountPage";
+import JourneyPage from "./pages/JourneyPage";
 
 const queryClient = new QueryClient();
 
@@ -46,6 +47,7 @@ const App = () => (
             <Route path="/diversity" element={<DiversityPage />} />
             <Route path="/corporate-wellness" element={<CorporateWellnessPage />} />
             <Route path="/account" element={<AccountPage />} />
+            <Route path="/journey" element={<JourneyPage />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </CheckoutProvider>

@@ -48,12 +48,12 @@ const Header = () => {
             <User className="w-4 h-4" />
             Account
           </Link>
-          <button
-            onClick={() => openBooking()}
+          <Link
+            to="/journey"
             className="hidden md:inline-flex bg-terracotta-500 text-white px-6 py-2 rounded-full text-sm font-medium hover:bg-terracotta-600 transition-all duration-300"
           >
-            Book a session
-          </button>
+            Start your journey
+          </Link>
           <button
             onClick={() => setMenuOpen(!menuOpen)}
             className="lg:hidden p-2 rounded-full hover:bg-terracotta-100 transition-colors"
