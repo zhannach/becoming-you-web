@@ -17,7 +17,7 @@ const Index = () => {
       <div className="absolute inset-0 bg-coral-500/40" />
       <div className="relative z-10 text-center">
         <p className="text-[30px] font-bold text-white tracking-tight animate-thrive-in">
-          Thrive
+          Back to You
         </p>
       </div>
     </section>
