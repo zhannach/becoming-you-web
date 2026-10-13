@@ -53,6 +53,51 @@ export type Database = {
         }
         Relationships: []
       }
+      exercises: {
+        Row: {
+          created_at: string
+          day_from: number
+          day_to: number
+          delivery: string
+          description: string
+          duration_minutes: number
+          focus: string
+          id: string
+          phase: string
+          sort_order: number
+          steps: string[]
+          title: string
+        }
+        Insert: {
+          created_at?: string
+          day_from: number
+          day_to: number
+          delivery?: string
+          description: string
+          duration_minutes?: number
+          focus: string
+          id?: string
+          phase: string
+          sort_order?: number
+          steps?: string[]
+          title: string
+        }
+        Update: {
+          created_at?: string
+          day_from?: number
+          day_to?: number
+          delivery?: string
+          description?: string
+          duration_minutes?: number
+          focus?: string
+          id?: string
+          phase?: string
+          sort_order?: number
+          steps?: string[]
+          title?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
