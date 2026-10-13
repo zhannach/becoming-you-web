@@ -10,7 +10,7 @@ const faqs = [
   { q: "Are your studios accessible?", a: "All five of our Seattle studios are fully wheelchair accessible with ground-level or elevator access, accessible restrooms, and adaptive equipment available upon request." },
   { q: "Do you offer private sessions?", a: "Yes, many of our practitioners offer 1-on-1 private sessions. Visit their profile page or contact us to arrange a private booking tailored to your needs." },
   { q: "What COVID-19 protocols do you follow?", a: "We maintain enhanced cleaning between all sessions, provide hand sanitizer throughout our studios, and ensure excellent ventilation. We follow all local health guidelines." },
-  { q: "Can I try before committing to a membership?", a: "Of course! Our 'First 2 Sessions' package at $45 is designed exactly for that. It's the perfect way to experience Back to You before choosing a plan." },
+  { q: "Can I try before committing to a membership?", a: "Of course! Our 'First 2 Sessions' package at $45 is designed exactly for that. It's the perfect way to experience Becoming You before choosing a plan." },
   { q: "Do you offer corporate wellness programs?", a: "We do! We partner with companies of all sizes to bring wellness to the workplace through on-site sessions, studio memberships, and custom wellness programs. Visit our Corporate Wellness page to learn more." },
 ];
 

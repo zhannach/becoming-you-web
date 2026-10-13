@@ -37,7 +37,7 @@ const LoginPage = () => {
           <Link to="/" className="p-2 rounded-full hover:bg-white/30 transition-colors">
             <ArrowLeft className="w-5 h-5 text-foreground" />
           </Link>
-          <Link to="/" className="text-xl font-bold tracking-wide text-foreground">Back to You</Link>
+          <Link to="/" className="text-xl font-bold tracking-wide text-foreground">Becoming You</Link>
           <Link to="/" className="p-2 rounded-full hover:bg-white/30 transition-colors">
             <X className="w-5 h-5 text-foreground" />
           </Link>
