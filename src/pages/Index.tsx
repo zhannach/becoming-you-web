@@ -1,7 +1,6 @@
 import { Link } from "react-router-dom";
 import Layout from "@/components/Layout";
 import storyImage from "@/assets/story-section.jpg";
-import studioImage from "@/assets/studio-exterior.jpg";
 
 const Index = () => {
   const heroContent = (
