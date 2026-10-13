@@ -49,59 +49,61 @@ const Index = () => {
         </div>
       </section>
 
-      {/* Story Section — asymmetric editorial layout */}
+      {/* Method Section */}
       <section className="py-20 md:py-32 px-6 md:px-12">
         <div className="max-w-7xl mx-auto grid md:grid-cols-12 gap-8 md:gap-6 items-start">
-          {/* Small moody image on left */}
           <div className="md:col-span-3">
             <img
               src={storyImage}
-              alt="Community of diverse people in mindful movement practice"
-              className="w-full aspect-[3/4] object-cover rounded-sm shadow-lg brightness-[0.7]"
+              alt="Mother practising gentle breathing"
+              className="w-full aspect-[3/4] object-cover rounded-sm shadow-lg brightness-[0.85]"
               loading="lazy"
               width={600}
               height={800}
             />
           </div>
-          {/* Large script heading + text on right */}
           <div className="md:col-span-9 flex flex-col items-end text-right">
-            <h2 className="font-serif text-[5rem] md:text-[8rem] lg:text-[10rem] italic text-foreground leading-[0.8] -mt-2 md:-mt-4 mb-8">
-              Our Story
+            <h2 className="font-serif text-[4rem] md:text-[7rem] lg:text-[8.5rem] italic text-foreground leading-[0.85] -mt-2 md:-mt-4 mb-8">
+              Breath First
             </h2>
             <p className="text-base md:text-lg text-muted-foreground max-w-md leading-relaxed mb-4">
-              We empower our community to feel strong, centered, and alive. Every day. Every practice.
+              Jumping into crunches too soon can strain a healing body. We start with 360° breathing and gentle pelvic floor reconnection — safe after a vaginal birth or a C-section.
             </p>
             <Link
-              to="/new-members"
+              to="/journey"
               className="text-sm font-medium text-foreground tracking-wide hover:underline transition-all duration-200"
             >
-              READ OUR STORY →
+              FIND YOUR STARTING POINT →
             </Link>
           </div>
         </div>
       </section>
 
-      {/* Studios Section — full-bleed background image */}
-      <section className="relative min-h-[70vh] flex flex-col justify-end overflow-hidden">
-        <img
-          src={studioImage}
-          alt="Modern wellness studio exterior with natural wood accents"
-          className="absolute inset-0 w-full h-full object-cover"
-          loading="lazy"
-        />
-        <div className="absolute inset-0 bg-foreground/30" />
-        <div className="relative z-10 px-6 md:px-12 pb-10 md:pb-16 max-w-7xl w-full">
-          <p className="font-serif text-4xl md:text-6xl italic text-white leading-[0.9] mb-2">
-            Always
-          </p>
-          <p className="text-lg md:text-2xl text-white/80 font-light mb-6">
-            Ready to welcome you
-          </p>
+      {/* Roadmap Section */}
+      <section className="py-20 md:py-28 px-6 md:px-12 bg-cream-100">
+        <div className="max-w-7xl mx-auto">
+          <h2 className="font-serif text-4xl md:text-6xl italic text-foreground mb-12">
+            Your recovery, in four phases
+          </h2>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+            {[
+              { n: "01", t: "Rest & Breathe", d: "Days 0–14", b: "360° breathing, calming the nervous system, gentle circulation." },
+              { n: "02", t: "Reconnect", d: "Weeks 3–6", b: "Waking up the deep core and pelvic floor, posture support." },
+              { n: "03", t: "Rebuild", d: "Weeks 6–12", b: "Glutes, deep core integration, safe everyday movement." },
+              { n: "04", t: "Strengthen", d: "Week 12+", b: "Core stability, endurance, a safe return to more intense exercise." },
+            ].map((p) => (
+              <div key={p.n} className="border-t border-foreground/20 pt-6">
+                <p className="text-sm text-muted-foreground mb-2">{p.n} · {p.d}</p>
+                <h3 className="text-2xl font-bold text-foreground mb-3">{p.t}</h3>
+                <p className="text-muted-foreground leading-relaxed">{p.b}</p>
+              </div>
+            ))}
+          </div>
           <Link
-            to="/studios"
-            className="text-sm font-medium text-white/90 tracking-wide hover:underline transition-all duration-200"
+            to="/journey"
+            className="inline-block mt-12 text-sm font-medium text-foreground tracking-wide hover:underline"
           >
-            DISCOVER OUR STUDIOS →
+            FIND YOUR PHASE →
           </Link>
         </div>
       </section>
