@@ -56,7 +56,7 @@ const RegisterPage = () => {
           <Link to="/login" className="p-2 rounded-full hover:bg-white/30 transition-colors">
             <ArrowLeft className="w-5 h-5 text-foreground" />
           </Link>
-          <Link to="/" className="text-xl font-bold tracking-wide text-foreground">Back to You</Link>
+          <Link to="/" className="text-xl font-bold tracking-wide text-foreground">Becoming You</Link>
           <Link to="/" className="p-2 rounded-full hover:bg-white/30 transition-colors">
             <X className="w-5 h-5 text-foreground" />
           </Link>
@@ -95,7 +95,7 @@ const RegisterPage = () => {
                 <input type="checkbox" checked={agreed} onChange={(e) => setAgreed(e.target.checked)} className="w-4 h-4 accent-foreground rounded cursor-pointer" />
                 <span className="text-sm text-muted-foreground">
                   I read and accept the{" "}
-                  <Link to="/terms" className="uppercase font-semibold tracking-wider text-foreground underline">Back to You Terms</Link>
+                  <Link to="/terms" className="uppercase font-semibold tracking-wider text-foreground underline">Becoming You Terms</Link>
                 </span>
               </label>
             </form>

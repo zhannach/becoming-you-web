@@ -17,7 +17,7 @@ const Index = () => {
       <div className="absolute inset-0 bg-coral-500/25" />
       <div className="relative z-10 text-center px-6">
         <p className="text-[30px] md:text-[44px] font-bold text-white tracking-tight animate-thrive-in">
-          Back to You
+          Becoming You
         </p>
         <p className="mt-3 text-base md:text-lg text-white/90 font-light">
           Gentle postpartum recovery, one breath at a time
@@ -33,7 +33,7 @@ const Index = () => {
       <section className="bg-gradient-to-b from-coral-500/25 via-cream-100 to-cream-50 py-20 md:py-28 px-6 md:px-12">
         <div className="max-w-7xl mx-auto">
           <h1 className="text-[4rem] md:text-[8rem] lg:text-[10rem] font-black text-foreground leading-[0.85] tracking-tighter uppercase mb-12">
-            Return<br />To Yourself
+            Becoming<br />Yourself
           </h1>
           <div className="flex flex-col items-end text-right">
             <p className="text-lg md:text-xl text-foreground/80 max-w-md leading-relaxed mb-8">
