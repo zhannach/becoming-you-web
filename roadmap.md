@@ -5,4 +5,4 @@
 
 # Homepage postpartum guide
 - [x] Replace the legacy footer statement with four concise, expandable postpartum topics on the homepage.
-- [ ] Verify opening, closing and layout of the guide.
+- [x] Verify opening, closing and layout of the guide.
