@@ -17,16 +17,6 @@ const Footer = () => {
 
   return (
     <footer className="bg-cream-200 text-foreground border-t border-border/30">
-      {/* Statement Section */}
-      <div className="py-20 md:py-32 px-6 md:px-12 text-center">
-        <div className="max-w-5xl mx-auto">
-          <p className="text-xl md:text-2xl text-muted-foreground font-light tracking-wide mb-1">Move</p>
-          <h2 className="text-7xl md:text-9xl lg:text-[11rem] font-black text-foreground leading-[0.8] tracking-tighter uppercase">
-            SWEAT
-          </h2>
-          <p className="text-2xl md:text-3xl text-muted-foreground font-light italic -mt-1 md:-mt-2">& Stretch</p>
-        </div>
-      </div>
       <div className="max-w-7xl mx-auto px-6 py-5">
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
           {/* Links */}

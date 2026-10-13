@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import Layout from "@/components/Layout";
+import PostpartumGuide from "@/components/PostpartumGuide";
 import storyImage from "@/assets/story-section.jpg";
 
 const Index = () => {
@@ -107,6 +108,7 @@ const Index = () => {
         </div>
       </section>
 
+      <PostpartumGuide />
     </Layout>
   );
 };
