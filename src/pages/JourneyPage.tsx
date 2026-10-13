@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { z } from "zod";
 import { useQuery } from "@tanstack/react-query";
 import Layout from "@/components/Layout";
+import ExerciseVideo from "@/components/ExerciseVideo";
 import { supabase } from "@/integrations/supabase/client";
 
 type Answers = Record<string, string | string[]>;
@@ -270,7 +271,7 @@ const Results = ({ answers, onRestart }: { answers: Answers; onRestart: () => vo
 };
 
 const TodayRoutine = ({ day, csection }: { day: number; csection: boolean }) => {
-  const { data, isLoading } = useQuery({
+  const { data, isLoading, isError } = useQuery({
     queryKey: ["exercises", day, csection],
     queryFn: async () => {
       const { data, error } = await supabase
@@ -289,11 +290,12 @@ const TodayRoutine = ({ day, csection }: { day: number; csection: boolean }) => 
     <div className="rounded-3xl bg-background border border-foreground/10 p-6 mb-4">
       <h2 className="font-semibold text-foreground mb-4">Today's practice · Day {day}</h2>
       {isLoading && <p className="text-sm text-muted-foreground">Loading your routine…</p>}
+      {isError && <p role="alert" className="text-sm text-destructive">Your routine couldn't load. Please try again shortly.</p>}
       {data?.length === 0 && <p className="text-sm text-muted-foreground">No exercises for this day yet.</p>}
       <div className="space-y-5">
         {data?.map((ex) => (
           <div key={ex.id} className="border-t border-foreground/10 pt-4 first:border-0 first:pt-0">
-            <div className="flex justify-between items-baseline gap-3">
+            <div className="flex flex-wrap justify-between items-baseline gap-x-3 gap-y-1">
               <h3 className="font-medium text-foreground">{ex.title}</h3>
               <span className="text-xs text-muted-foreground whitespace-nowrap">{ex.duration_minutes} min · {ex.focus}</span>
             </div>
@@ -301,6 +303,13 @@ const TodayRoutine = ({ day, csection }: { day: number; csection: boolean }) => 
             <ol className="text-sm text-muted-foreground list-decimal pl-5 space-y-1">
               {ex.steps.map((s, i) => <li key={i}>{s}</li>)}
             </ol>
+            <ExerciseVideo
+              exerciseTitle={ex.title}
+              videoId={ex.video_youtube_id}
+              videoTitle={ex.video_title}
+              channel={ex.video_channel}
+              startSeconds={ex.video_start_seconds}
+            />
           </div>
         ))}
       </div>

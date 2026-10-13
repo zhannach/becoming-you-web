@@ -1,0 +1,2 @@
+# Architecture rules
+- Store exercise demonstration video IDs, source attribution, and start offsets with each exercise in Lovable Cloud, and render them through the shared ExerciseVideo component using YouTube privacy-enhanced embeds; this keeps demonstrations editable without changing page code.
