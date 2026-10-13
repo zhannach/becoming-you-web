@@ -67,6 +67,10 @@ export type Database = {
           sort_order: number
           steps: string[]
           title: string
+          video_channel: string | null
+          video_start_seconds: number
+          video_title: string | null
+          video_youtube_id: string | null
         }
         Insert: {
           created_at?: string
@@ -81,6 +85,10 @@ export type Database = {
           sort_order?: number
           steps?: string[]
           title: string
+          video_channel?: string | null
+          video_start_seconds?: number
+          video_title?: string | null
+          video_youtube_id?: string | null
         }
         Update: {
           created_at?: string
@@ -95,6 +103,10 @@ export type Database = {
           sort_order?: number
           steps?: string[]
           title?: string
+          video_channel?: string | null
+          video_start_seconds?: number
+          video_title?: string | null
+          video_youtube_id?: string | null
         }
         Relationships: []
       }
