@@ -8,6 +8,13 @@
       "when": 1791885117230,
       "tag": "0000_create_exercises",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1791885886093,
+      "tag": "0001_add_exercise_video_demonstrations",
+      "breakpoints": true
     }
   ]
 }
