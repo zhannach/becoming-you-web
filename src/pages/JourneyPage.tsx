@@ -1,7 +1,9 @@
 import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { z } from "zod";
+import { useQuery } from "@tanstack/react-query";
 import Layout from "@/components/Layout";
+import { supabase } from "@/integrations/supabase/client";
 
 type Answers = Record<string, string | string[]>;
 
@@ -243,12 +245,7 @@ const Results = ({ answers, onRestart }: { answers: Answers; onRestart: () => vo
         </div>
       </div>
 
-      <div className="rounded-3xl bg-background border border-foreground/10 p-6 mb-4">
-        <h2 className="font-semibold text-foreground mb-2">Today's first practice</h2>
-        <p className="text-muted-foreground text-sm leading-relaxed">
-          360° diaphragmatic breathing — 5 minutes lying on your back with knees bent. Breathe into your ribs and belly, then gently lift your pelvic floor as you exhale.
-        </p>
-      </div>
+      <TodayRoutine day={days} csection={csection} />
 
       <div className="rounded-3xl bg-background border border-foreground/10 p-6 mb-4">
         <h2 className="font-semibold text-foreground mb-2">Tailored for you</h2>
@@ -267,6 +264,45 @@ const Results = ({ answers, onRestart }: { answers: Answers; onRestart: () => vo
       <div className="flex justify-between items-center">
         <button onClick={onRestart} className="text-sm text-muted-foreground hover:text-foreground">Retake questionnaire</button>
         <Link to="/" className="bg-terracotta-500 text-white px-8 py-3 rounded-full text-sm font-medium hover:bg-terracotta-600">Back to home</Link>
+      </div>
+    </div>
+  );
+};
+
+const TodayRoutine = ({ day, csection }: { day: number; csection: boolean }) => {
+  const { data, isLoading } = useQuery({
+    queryKey: ["exercises", day, csection],
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from("exercises")
+        .select("*")
+        .lte("day_from", day)
+        .gte("day_to", day)
+        .in("delivery", csection ? ["all", "csection"] : ["all", "vaginal"])
+        .order("sort_order");
+      if (error) throw error;
+      return data;
+    },
+  });
+
+  return (
+    <div className="rounded-3xl bg-background border border-foreground/10 p-6 mb-4">
+      <h2 className="font-semibold text-foreground mb-4">Today's practice · Day {day}</h2>
+      {isLoading && <p className="text-sm text-muted-foreground">Loading your routine…</p>}
+      {data?.length === 0 && <p className="text-sm text-muted-foreground">No exercises for this day yet.</p>}
+      <div className="space-y-5">
+        {data?.map((ex) => (
+          <div key={ex.id} className="border-t border-foreground/10 pt-4 first:border-0 first:pt-0">
+            <div className="flex justify-between items-baseline gap-3">
+              <h3 className="font-medium text-foreground">{ex.title}</h3>
+              <span className="text-xs text-muted-foreground whitespace-nowrap">{ex.duration_minutes} min · {ex.focus}</span>
+            </div>
+            <p className="text-sm text-muted-foreground mt-1 mb-2">{ex.description}</p>
+            <ol className="text-sm text-muted-foreground list-decimal pl-5 space-y-1">
+              {ex.steps.map((s, i) => <li key={i}>{s}</li>)}
+            </ol>
+          </div>
+        ))}
       </div>
     </div>
   );
