@@ -4,10 +4,10 @@ import { Menu, X, User } from "lucide-react";
 import { useCheckout } from "@/contexts/CheckoutContext";
 
 const navLinks = [
-  { label: "NEW MEMBERS", path: "/new-members" },
-  { label: "PRICING", path: "/pricing" },
-  { label: "STUDIOS", path: "/studios" },
-  { label: "PRACTITIONERS", path: "/practitioners" },
+  { label: "GUIDES", path: "/guides" },
+  { label: "EXPERTS", path: "/experts" },
+  { label: "BEYOND RECOVERY", path: "/beyond-recovery" },
+  { label: "PRICING", path: "/join" },
   
   { label: "FAQ", path: "/faq" },
 ];
