@@ -50,7 +50,7 @@ const CheckoutSheet = ({ open, onOpenChange, item, sessionMeta }: CheckoutSheetP
             </p>
             <div className="flex flex-col sm:flex-row gap-3 mt-10 w-full max-w-sm">
               <Link
-                to="/practitioners"
+                to="/journey"
                 onClick={resetAndClose}
                 className="flex-1 border border-foreground text-foreground bg-transparent py-3.5 rounded-lg font-medium uppercase tracking-widest text-xs hover:bg-foreground hover:text-background transition-all duration-300 inline-flex items-center justify-center gap-2"
               >

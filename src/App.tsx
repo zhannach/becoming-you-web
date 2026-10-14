@@ -1,18 +1,13 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Route, Routes } from "react-router-dom";
+import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { CheckoutProvider } from "@/contexts/CheckoutContext";
 import Index from "./pages/Index";
 import NotFound from "./pages/NotFound";
-import PractitionersPage from "./pages/PractitionersPage";
-import PractitionerProfilePage from "./pages/PractitionerProfilePage";
-import StudiosPage from "./pages/StudiosPage";
-import PricingPage from "./pages/PricingPage";
 import LoginPage from "./pages/LoginPage";
 import RegisterPage from "./pages/RegisterPage";
-import NewMembersPage from "./pages/NewMembersPage";
 import FAQPage from "./pages/FAQPage";
 import ContactPage from "./pages/ContactPage";
 import TermsPage from "./pages/TermsPage";
@@ -21,6 +16,10 @@ import DiversityPage from "./pages/DiversityPage";
 import CorporateWellnessPage from "./pages/CorporateWellnessPage";
 import AccountPage from "./pages/AccountPage";
 import JourneyPage from "./pages/JourneyPage";
+import GuidesPage from "./pages/GuidesPage";
+import ExpertsPage from "./pages/ExpertsPage";
+import JoinPage from "./pages/JoinPage";
+import BeyondRecoveryPage from "./pages/BeyondRecoveryPage";
 
 const queryClient = new QueryClient();
 
@@ -33,13 +32,17 @@ const App = () => (
         <CheckoutProvider>
           <Routes>
             <Route path="/" element={<Index />} />
-            <Route path="/practitioners" element={<PractitionersPage />} />
-            <Route path="/practitioner/:slug" element={<PractitionerProfilePage />} />
-            <Route path="/studios" element={<StudiosPage />} />
-            <Route path="/pricing" element={<PricingPage />} />
+            <Route path="/guides" element={<GuidesPage />} />
+            <Route path="/experts" element={<ExpertsPage />} />
+            <Route path="/beyond-recovery" element={<BeyondRecoveryPage />} />
+            <Route path="/join" element={<JoinPage />} />
+            <Route path="/practitioners" element={<Navigate to="/experts" replace />} />
+            <Route path="/practitioner/:slug" element={<Navigate to="/experts" replace />} />
+            <Route path="/studios" element={<Navigate to="/guides" replace />} />
+            <Route path="/pricing" element={<Navigate to="/join" replace />} />
+            <Route path="/new-members" element={<Navigate to="/beyond-recovery" replace />} />
             <Route path="/login" element={<LoginPage />} />
             <Route path="/register" element={<RegisterPage />} />
-            <Route path="/new-members" element={<NewMembersPage />} />
             <Route path="/faq" element={<FAQPage />} />
             <Route path="/contact" element={<ContactPage />} />
             <Route path="/terms" element={<TermsPage />} />
