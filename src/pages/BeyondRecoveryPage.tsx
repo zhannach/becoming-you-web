@@ -1,37 +1,56 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import Layout from "@/components/Layout";
+import ExerciseVideo from "@/components/ExerciseVideo";
+import { supabase } from "@/integrations/supabase/client";
 
-const groups = [
-  { name: "Deep Core & Linea Alba", items: ["Bird dog with slow exhale", "Modified side plank on knees", "Heel slides with core breath", "Dead bug (legs only)"] },
-  { name: "Pelvic Floor & Base", items: ["Long hold lifts (5–10 s) with full release", "Quick flicks", "Squat with exhale-and-lift", "Pelvic floor relaxation breath"] },
-  { name: "Posture & Nursing Neck", items: ["Doorway chest opener", "Thread the needle rotation", "Wall angels", "Chin tucks"] },
-  { name: "Glutes & Pelvic Stability", items: ["Glute bridge", "Clamshells", "Side-lying leg lifts", "Sit-to-stand from a chair"] },
-  { name: "Gentle Energy Boosters", items: ["Box breathing (4-4-4-4)", "Cat-cow", "Slow walk with breath counting", "Legs up the wall"] },
+type Workout = {
+  id: string; workout_type: string; section: string; title: string;
+  primary_muscles: string[]; secondary_muscles: string[]; dose: string; steps: string[];
+  video_youtube_id: string | null; video_title: string | null; video_channel: string | null; video_start_seconds: number;
+};
+
+const days = [
+  { key: "upper", name: "Upper body" },
+  { key: "lower", name: "Lower body" },
+  { key: "cardio", name: "Cardio" },
+  { key: "mix", name: "Full body mix" },
+];
+const sections = [
+  { key: "warmup", name: "1. Warm-up" },
+  { key: "main", name: "2. Main workout" },
+  { key: "finisher", name: "3. Core finisher" },
+  { key: "cooldown", name: "4. Cool-down" },
 ];
 
 const KEY = "becoming-you-tracker";
 const today = () => new Date().toISOString().slice(0, 10);
 
 const BeyondRecoveryPage = () => {
-  const [days, setDays] = useState<string[]>([]);
-  const [open, setOpen] = useState(groups[0].name);
+  const [days_, setDays] = useState<string[]>([]);
+  const [open, setOpen] = useState(days[0].key);
+  const [workouts, setWorkouts] = useState<Workout[]>([]);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     try { setDays(JSON.parse(localStorage.getItem(KEY) || "[]")); } catch { setDays([]); }
+    supabase.from("workouts").select("*").order("sort_order").then(({ data }) => {
+      setWorkouts((data as Workout[]) || []);
+      setLoading(false);
+    });
   }, []);
 
-  const doneToday = days.includes(today());
+  const doneToday = days_.includes(today());
   const weekAgo = new Date(Date.now() - 6 * 864e5).toISOString().slice(0, 10);
-  const thisWeek = days.filter((d) => d >= weekAgo).length;
+  const thisWeek = days_.filter((d) => d >= weekAgo).length;
 
   const toggle = () => {
-    const next = doneToday ? days.filter((d) => d !== today()) : [...days, today()];
+    const next = doneToday ? days_.filter((d) => d !== today()) : [...days_, today()];
     setDays(next);
     localStorage.setItem(KEY, JSON.stringify(next));
   };
 
-  const current = groups.find((g) => g.name === open)!;
+  const current = workouts.filter((w) => w.workout_type === open);
 
   return (
     <Layout>
@@ -53,20 +72,45 @@ const BeyondRecoveryPage = () => {
             </button>
           </div>
 
-          <h2 className="text-2xl font-bold text-foreground mb-4">Exercise library</h2>
-          <div className="flex flex-wrap gap-2 mb-6">
-            {groups.map((g) => (
-              <button key={g.name} onClick={() => setOpen(g.name)}
-                className={`rounded-full px-4 py-2 text-sm font-medium ${open === g.name ? "bg-terracotta-500 text-white" : "bg-white text-foreground"}`}>
+          <h2 className="text-2xl font-bold text-foreground mb-4">Choose today's workout</h2>
+          <div className="flex flex-wrap gap-2 mb-8">
+            {days.map((g) => (
+              <button key={g.key} onClick={() => setOpen(g.key)}
+                className={`rounded-full px-4 py-2 text-sm font-medium ${open === g.key ? "bg-terracotta-500 text-white" : "bg-white text-foreground"}`}>
                 {g.name}
               </button>
             ))}
           </div>
-          <div className="grid sm:grid-cols-2 gap-4">
-            {current.items.map((it) => (
-              <div key={it} className="bg-white rounded-xl p-5 shadow-sm text-foreground font-medium">{it}</div>
-            ))}
-          </div>
+          {loading && <p className="text-muted-foreground">Loading workout…</p>}
+          {sections.map((s) => {
+            const items = current.filter((w) => w.section === s.key);
+            if (!items.length) return null;
+            return (
+              <div key={s.key} className="mb-10">
+                <h3 className="text-xl font-semibold text-foreground mb-4">{s.name}</h3>
+                <div className="grid md:grid-cols-2 gap-4">
+                  {items.map((w) => (
+                    <article key={w.id} className="bg-white rounded-xl p-5 shadow-sm">
+                      <div className="flex justify-between gap-3 mb-2">
+                        <h4 className="font-semibold text-foreground">{w.title}</h4>
+                        <span className="text-sm text-terracotta-500 whitespace-nowrap">{w.dose}</span>
+                      </div>
+                      <div className="flex flex-wrap gap-1 mb-3">
+                        {w.primary_muscles.map((m) => <span key={m} className="text-xs rounded-full px-2 py-0.5 bg-terracotta-500/15 text-foreground">{m}</span>)}
+                        {w.secondary_muscles.map((m) => <span key={m} className="text-xs rounded-full px-2 py-0.5 bg-cream-100 text-muted-foreground">{m}</span>)}
+                      </div>
+                      <ol className="list-decimal pl-5 text-sm text-muted-foreground space-y-1">
+                        {w.steps.map((st) => <li key={st}>{st}</li>)}
+                      </ol>
+                      <ExerciseVideo exerciseTitle={w.title} videoId={w.video_youtube_id} videoTitle={w.video_title} channel={w.video_channel} startSeconds={w.video_start_seconds} />
+                    </article>
+                  ))}
+                </div>
+              </div>
+            );
+          })}
+          <p className="text-xs text-muted-foreground">Dark tags = main muscles worked, light tags = supporting muscles.</p>
+
 
           <div className="mt-12 bg-white rounded-2xl p-6 shadow-sm">
             <h3 className="text-xl font-semibold text-foreground mb-2">Ready for running or jumping?</h3>
