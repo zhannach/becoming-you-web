@@ -15,6 +15,13 @@
       "when": 1791885886093,
       "tag": "0001_add_exercise_video_demonstrations",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1792078423878,
+      "tag": "0002_create_workouts",
+      "breakpoints": true
     }
   ]
 }

@@ -110,6 +110,57 @@ export type Database = {
         }
         Relationships: []
       }
+      workouts: {
+        Row: {
+          created_at: string
+          dose: string
+          id: string
+          primary_muscles: string[]
+          secondary_muscles: string[]
+          section: string
+          sort_order: number
+          steps: string[]
+          title: string
+          video_channel: string | null
+          video_start_seconds: number
+          video_title: string | null
+          video_youtube_id: string | null
+          workout_type: string
+        }
+        Insert: {
+          created_at?: string
+          dose: string
+          id?: string
+          primary_muscles?: string[]
+          secondary_muscles?: string[]
+          section: string
+          sort_order?: number
+          steps?: string[]
+          title: string
+          video_channel?: string | null
+          video_start_seconds?: number
+          video_title?: string | null
+          video_youtube_id?: string | null
+          workout_type: string
+        }
+        Update: {
+          created_at?: string
+          dose?: string
+          id?: string
+          primary_muscles?: string[]
+          secondary_muscles?: string[]
+          section?: string
+          sort_order?: number
+          steps?: string[]
+          title?: string
+          video_channel?: string | null
+          video_start_seconds?: number
+          video_title?: string | null
+          video_youtube_id?: string | null
+          workout_type?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
