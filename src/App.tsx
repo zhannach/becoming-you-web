@@ -17,7 +17,7 @@ import CorporateWellnessPage from "./pages/CorporateWellnessPage";
 import AccountPage from "./pages/AccountPage";
 import JourneyPage from "./pages/JourneyPage";
 import GuidesPage from "./pages/GuidesPage";
-import ExpertsPage from "./pages/ExpertsPage";
+import TrackerPage from "./pages/TrackerPage";
 import JoinPage from "./pages/JoinPage";
 import BeyondRecoveryPage from "./pages/BeyondRecoveryPage";
 
@@ -33,11 +33,12 @@ const App = () => (
           <Routes>
             <Route path="/" element={<Index />} />
             <Route path="/guides" element={<GuidesPage />} />
-            <Route path="/experts" element={<ExpertsPage />} />
+            <Route path="/tracker" element={<TrackerPage />} />
+            <Route path="/experts" element={<Navigate to="/tracker" replace />} />
             <Route path="/beyond-recovery" element={<BeyondRecoveryPage />} />
             <Route path="/join" element={<JoinPage />} />
-            <Route path="/practitioners" element={<Navigate to="/experts" replace />} />
-            <Route path="/practitioner/:slug" element={<Navigate to="/experts" replace />} />
+            <Route path="/practitioners" element={<Navigate to="/tracker" replace />} />
+            <Route path="/practitioner/:slug" element={<Navigate to="/tracker" replace />} />
             <Route path="/studios" element={<Navigate to="/guides" replace />} />
             <Route path="/pricing" element={<Navigate to="/join" replace />} />
             <Route path="/new-members" element={<Navigate to="/beyond-recovery" replace />} />

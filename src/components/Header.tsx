@@ -5,7 +5,7 @@ import { useCheckout } from "@/contexts/CheckoutContext";
 
 const navLinks = [
   { label: "GUIDES", path: "/guides" },
-  { label: "EXPERTS", path: "/experts" },
+  { label: "TRACKER", path: "/tracker" },
   { label: "BEYOND RECOVERY", path: "/beyond-recovery" },
   { label: "PRICING", path: "/join" },
   
