@@ -2,7 +2,7 @@
 
 Gentle postpartum recovery, one breath at a time.
 
-Becoming You is a web platform for postpartum recovery: guided exercises with video demonstrations, an educational guide for the first months after birth, and resources for experts, guides, and members.
+Becoming You is a web platform for postpartum recovery: guided exercises with video demonstrations, an educational guide for the first months after birth, and resources for guides and members.
 
 ![Becoming You homepage](docs/screenshots/home.png)
 
@@ -10,7 +10,7 @@ Becoming You is a web platform for postpartum recovery: guided exercises with vi
 
 - **Homepage** with a hero video and an expandable postpartum guide covering four key topics.
 - **Exercises** with embedded YouTube demonstrations and source links.
-- **Guides and experts** directories, plus a **Beyond Recovery** program page.
+- **Guides** directory, a **weight and BMI tracker** at `/tracker`, plus a **Beyond Recovery** program page.
 - **Membership** pages: join, pricing, checkout, and account management.
 - **Accounts** with login and registration backed by Supabase.
 - **Static pages**: FAQ, contact, corporate wellness, diversity, terms, and privacy.
