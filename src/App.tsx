@@ -34,11 +34,10 @@ const App = () => (
             <Route path="/" element={<Index />} />
             <Route path="/guides" element={<GuidesPage />} />
             <Route path="/tracker" element={<TrackerPage />} />
-            <Route path="/experts" element={<Navigate to="/tracker" replace />} />
             <Route path="/beyond-recovery" element={<BeyondRecoveryPage />} />
             <Route path="/join" element={<JoinPage />} />
-            <Route path="/practitioners" element={<Navigate to="/tracker" replace />} />
-            <Route path="/practitioner/:slug" element={<Navigate to="/tracker" replace />} />
+            <Route path="/practitioners" element={<Navigate to="/" replace />} />
+            <Route path="/practitioner/:slug" element={<Navigate to="/" replace />} />
             <Route path="/studios" element={<Navigate to="/guides" replace />} />
             <Route path="/pricing" element={<Navigate to="/join" replace />} />
             <Route path="/new-members" element={<Navigate to="/beyond-recovery" replace />} />
