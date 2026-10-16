@@ -45,21 +45,32 @@ describe("summarise", () => {
     expect(summary.progress).toBeCloseTo(3.5 / 18, 5);
   });
 
-  it("reports the start, kg lost and kg still to go", () => {
+  it("reports the start, the signed change and the distance from goal", () => {
     const summary = summarise(profile, [entry(78, "2026-10-01"), entry(74.5, "2026-10-08")]);
     expect(summary.startKg).toBe(78);
-    expect(summary.kgLost).toBeCloseTo(3.5, 5);
-    expect(summary.kgToGoal).toBeCloseTo(14.5, 5);
+    expect(summary.kgChanged).toBeCloseTo(-3.5, 5);
+    expect(summary.kgFromGoal).toBeCloseTo(14.5, 5);
   });
 
-  it("reports a negative kg lost when the weight went up", () => {
-    const summary = summarise(profile, [entry(78, "2026-10-01"), entry(79, "2026-10-08")]);
-    expect(summary.kgLost).toBeCloseTo(-1, 5);
+  it("reports a positive change when the weight went up", () => {
+    const summary = summarise(profile, [entry(56, "2026-10-01"), entry(75, "2026-10-08")]);
+    expect(summary.kgChanged).toBeCloseTo(19, 5);
   });
 
-  it("never reports a negative kg still to go after passing the goal", () => {
+  it("reports a negative distance when below the goal", () => {
     const summary = summarise(profile, [entry(78, "2026-10-01"), entry(59, "2026-10-08")]);
-    expect(summary.kgToGoal).toBe(0);
+    expect(summary.kgFromGoal).toBeCloseTo(-1, 5);
+  });
+
+  it("does not show progress moving away from the goal", () => {
+    // Goal (63) is above the start (56), so gaining weight moves toward it;
+    // the goal is passed here, so progress caps at 100%.
+    const summary = summarise({ heightCm: 172, prePregnancyKg: 64, desiredKg: 63 }, [
+      entry(56, "2026-10-05"),
+      entry(75, "2026-10-16"),
+    ]);
+    expect(summary.progress).toBe(1);
+    expect(summary.kgFromGoal).toBeCloseTo(12, 5);
   });
 
   it("celebrates when within 1 kg of the before-pregnancy weight", () => {

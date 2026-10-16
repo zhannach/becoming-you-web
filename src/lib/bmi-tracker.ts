@@ -24,10 +24,10 @@ export interface TrackerSummary {
   kgToPrePregnancy?: number;
   /** The first logged weight, where progress starts. */
   startKg?: number;
-  /** Kilograms moved toward the goal since the first entry. Negative means gained. */
-  kgLost?: number;
-  /** Kilograms still to go to the goal weight, never below zero. */
-  kgToGoal?: number;
+  /** Latest minus first entry. Positive means gained, negative means lost. */
+  kgChanged?: number;
+  /** Latest minus goal weight. Positive means above the goal, negative means below it. */
+  kgFromGoal?: number;
   message: { text: string; tone: MessageTone };
 }
 
@@ -64,15 +64,16 @@ export function summarise(profile: Profile | null, entries: Entry[]): TrackerSum
   const kgToPrePregnancy = profile && latest ? latest.weightKg - profile.prePregnancyKg : undefined;
 
   let progress = 0;
-  let kgLost: number | undefined;
-  let kgToGoal: number | undefined;
+  let kgChanged: number | undefined;
+  let kgFromGoal: number | undefined;
   if (profile && first && latest) {
+    // Progress counts movement toward the goal, whichever way the goal lies from the start.
     const losing = profile.desiredKg < first.weightKg;
     const total = Math.abs(first.weightKg - profile.desiredKg);
-    const done = losing ? first.weightKg - latest.weightKg : latest.weightKg - first.weightKg;
-    progress = total === 0 ? 1 : Math.min(Math.max(done / total, 0), 1);
-    kgLost = done;
-    kgToGoal = Math.max(losing ? latest.weightKg - profile.desiredKg : profile.desiredKg - latest.weightKg, 0);
+    const movedTowardGoal = losing ? first.weightKg - latest.weightKg : latest.weightKg - first.weightKg;
+    progress = total === 0 ? 1 : Math.min(Math.max(movedTowardGoal / total, 0), 1);
+    kgChanged = latest.weightKg - first.weightKg;
+    kgFromGoal = latest.weightKg - profile.desiredKg;
   }
 
   let message: TrackerSummary["message"];
@@ -95,8 +96,8 @@ export function summarise(profile: Profile | null, entries: Entry[]): TrackerSum
     progress,
     kgToPrePregnancy,
     startKg: first?.weightKg,
-    kgLost,
-    kgToGoal,
+    kgChanged,
+    kgFromGoal,
     message,
   };
 }

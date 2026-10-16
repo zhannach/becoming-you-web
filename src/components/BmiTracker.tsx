@@ -126,13 +126,18 @@ const BmiTracker = () => {
   const progressPercent = Math.round(summary.progress * 100);
   const startLabel = summary.startKg === undefined ? "—" : formatKg(summary.startKg);
   const goalLabel = profile ? formatKg(profile.desiredKg) : "—";
-  const kgLostLabel =
-    summary.kgLost === undefined
+  const changeLabel =
+    summary.kgChanged === undefined
       ? ""
-      : summary.kgLost >= 0
-        ? `${formatKg(summary.kgLost)} lost`
-        : `${formatKg(-summary.kgLost)} gained`;
-  const kgToGoalLabel = summary.kgToGoal === undefined ? "" : `${formatKg(summary.kgToGoal)} to go`;
+      : summary.kgChanged === 0
+        ? "No change since start"
+        : `${summary.kgChanged > 0 ? "Gained" : "Lost"} ${formatKg(Math.abs(summary.kgChanged))} since start`;
+  const goalDistanceLabel =
+    summary.kgFromGoal === undefined
+      ? ""
+      : summary.kgFromGoal === 0
+        ? "At your goal"
+        : `${formatKg(Math.abs(summary.kgFromGoal))} ${summary.kgFromGoal > 0 ? "above" : "below"} your goal`;
 
   return (
     <div className="grid gap-6 md:grid-cols-[300px_1fr]">
@@ -179,10 +184,11 @@ const BmiTracker = () => {
                 Goal {goalLabel}
               </text>
             </svg>
-            {kgLostLabel && (
-              <p className="mt-1 text-center text-sm text-foreground">
-                {kgLostLabel} · {kgToGoalLabel}
-              </p>
+            {changeLabel && (
+              <div className="mt-1 space-y-0.5 text-center text-sm text-foreground">
+                <p>{changeLabel}</p>
+                <p>{goalDistanceLabel}</p>
+              </div>
             )}
           </div>
           <div className="space-y-1">
@@ -207,8 +213,22 @@ const BmiTracker = () => {
                 <XAxis dataKey="date" fontSize={12} />
                 <YAxis domain={["auto", "auto"]} fontSize={12} />
                 <Tooltip />
-                {profile && <ReferenceLine y={profile.prePregnancyKg} stroke="#c2410c" strokeDasharray="4 4" label="Before pregnancy" />}
-                {profile && <ReferenceLine y={profile.desiredKg} stroke="#16a34a" strokeDasharray="4 4" label="Goal" />}
+                {profile && (
+                  <ReferenceLine
+                    y={profile.prePregnancyKg}
+                    stroke="#c2410c"
+                    strokeDasharray="4 4"
+                    label={{ value: "Before pregnancy", position: "insideTopRight", fontSize: 12 }}
+                  />
+                )}
+                {profile && (
+                  <ReferenceLine
+                    y={profile.desiredKg}
+                    stroke="#16a34a"
+                    strokeDasharray="4 4"
+                    label={{ value: "Goal", position: "insideBottomRight", fontSize: 12 }}
+                  />
+                )}
                 <Line type="monotone" dataKey="kg" stroke="#c2410c" strokeWidth={2} dot />
               </LineChart>
             </ResponsiveContainer>
