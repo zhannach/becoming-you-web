@@ -32,6 +32,9 @@ export function today() {
   return now.toISOString().slice(0, 10);
 }
 
+/** YYYY-MM-DD strings compare correctly as text. */
+export const isFutureDate = (date: string, todayDate = today()) => date > todayDate;
+
 export const formatKg = (kg: number) => `${kg.toFixed(1)} kg`;
 
 export function bmiOf(weightKg: number, heightCm: number) {

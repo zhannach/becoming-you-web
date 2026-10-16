@@ -1,7 +1,7 @@
 import { useState } from "react";
 import type { FormEvent } from "react";
 import { CartesianGrid, Line, LineChart, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
-import { formatKg, summarise, today } from "@/lib/bmi-tracker";
+import { formatKg, isFutureDate, summarise, today } from "@/lib/bmi-tracker";
 import type { Entry, MessageTone, Profile } from "@/lib/bmi-tracker";
 
 const inputClass = "mt-1 w-full rounded-lg border border-terracotta-100 bg-white px-3 py-2 text-foreground";
@@ -66,25 +66,45 @@ interface EntryFormProps {
 const EntryForm = ({ onAdd }: EntryFormProps) => {
   const [date, setDate] = useState(today());
   const [weight, setWeight] = useState("");
+  const [error, setError] = useState("");
 
   const submit = (e: FormEvent) => {
     e.preventDefault();
     const kg = Number(weight);
     if (!date || !(kg > 0)) return;
+    if (isFutureDate(date)) {
+      setError("You can only log today or a past date.");
+      return;
+    }
+    setError("");
     onAdd(date, kg);
     setWeight("");
   };
 
   return (
-    <form onSubmit={submit} className="space-y-3">
+    <form onSubmit={submit} noValidate className="space-y-3">
       <label className="block text-sm">
         Date
-        <input className={inputClass} type="date" value={date} onChange={(e) => setDate(e.target.value)} />
+        <input
+          className={inputClass}
+          type="date"
+          max={today()}
+          value={date}
+          onChange={(e) => {
+            setDate(e.target.value);
+            setError("");
+          }}
+        />
       </label>
       <label className="block text-sm">
         Current weight (kg)
         <input className={inputClass} type="number" step="0.1" value={weight} onChange={(e) => setWeight(e.target.value)} />
       </label>
+      {error && (
+        <p role="alert" className="text-sm text-destructive">
+          {error}
+        </p>
+      )}
       <button className={buttonClass} type="submit">
         Add entry
       </button>

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { bmiCategory, bmiOf, summarise } from "@/lib/bmi-tracker";
+import { bmiCategory, bmiOf, isFutureDate, summarise } from "@/lib/bmi-tracker";
 import type { Entry, Profile } from "@/lib/bmi-tracker";
 
 const profile: Profile = { heightCm: 165, prePregnancyKg: 62, desiredKg: 60 };
@@ -19,6 +19,17 @@ describe("bmiCategory", () => {
     [31, "Obesity range"],
   ])("categorises %d as %s", (bmi, category) => {
     expect(bmiCategory(bmi)).toBe(category);
+  });
+});
+
+describe("isFutureDate", () => {
+  it("rejects dates after today", () => {
+    expect(isFutureDate("2026-10-17", "2026-10-16")).toBe(true);
+  });
+
+  it("allows today and past dates", () => {
+    expect(isFutureDate("2026-10-16", "2026-10-16")).toBe(false);
+    expect(isFutureDate("2026-09-30", "2026-10-16")).toBe(false);
   });
 });
 
