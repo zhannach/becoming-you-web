@@ -22,6 +22,12 @@ export interface TrackerSummary {
   progress: number;
   /** Positive while still above the before-pregnancy weight. */
   kgToPrePregnancy?: number;
+  /** The first logged weight, where progress starts. */
+  startKg?: number;
+  /** Kilograms moved toward the goal since the first entry. Negative means gained. */
+  kgLost?: number;
+  /** Kilograms still to go to the goal weight, never below zero. */
+  kgToGoal?: number;
   message: { text: string; tone: MessageTone };
 }
 
@@ -58,11 +64,15 @@ export function summarise(profile: Profile | null, entries: Entry[]): TrackerSum
   const kgToPrePregnancy = profile && latest ? latest.weightKg - profile.prePregnancyKg : undefined;
 
   let progress = 0;
+  let kgLost: number | undefined;
+  let kgToGoal: number | undefined;
   if (profile && first && latest) {
+    const losing = profile.desiredKg < first.weightKg;
     const total = Math.abs(first.weightKg - profile.desiredKg);
-    const done =
-      profile.desiredKg < first.weightKg ? first.weightKg - latest.weightKg : latest.weightKg - first.weightKg;
+    const done = losing ? first.weightKg - latest.weightKg : latest.weightKg - first.weightKg;
     progress = total === 0 ? 1 : Math.min(Math.max(done / total, 0), 1);
+    kgLost = done;
+    kgToGoal = Math.max(losing ? latest.weightKg - profile.desiredKg : profile.desiredKg - latest.weightKg, 0);
   }
 
   let message: TrackerSummary["message"];
@@ -78,5 +88,15 @@ export function summarise(profile: Profile | null, entries: Entry[]): TrackerSum
     message = { text: ENCOURAGING_MESSAGES[entries.length % ENCOURAGING_MESSAGES.length], tone: "encourage" };
   }
 
-  return { latest, bmi, category: bmi === undefined ? undefined : bmiCategory(bmi), progress, kgToPrePregnancy, message };
+  return {
+    latest,
+    bmi,
+    category: bmi === undefined ? undefined : bmiCategory(bmi),
+    progress,
+    kgToPrePregnancy,
+    startKg: first?.weightKg,
+    kgLost,
+    kgToGoal,
+    message,
+  };
 }

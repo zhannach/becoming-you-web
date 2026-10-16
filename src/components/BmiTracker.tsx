@@ -124,6 +124,15 @@ const BmiTracker = () => {
   };
 
   const progressPercent = Math.round(summary.progress * 100);
+  const startLabel = summary.startKg === undefined ? "—" : formatKg(summary.startKg);
+  const goalLabel = profile ? formatKg(profile.desiredKg) : "—";
+  const kgLostLabel =
+    summary.kgLost === undefined
+      ? ""
+      : summary.kgLost >= 0
+        ? `${formatKg(summary.kgLost)} lost`
+        : `${formatKg(-summary.kgLost)} gained`;
+  const kgToGoalLabel = summary.kgToGoal === undefined ? "" : `${formatKg(summary.kgToGoal)} to go`;
 
   return (
     <div className="grid gap-6 md:grid-cols-[300px_1fr]">
@@ -140,24 +149,42 @@ const BmiTracker = () => {
 
       <div className="space-y-6">
         <div className="flex flex-wrap items-center gap-8 rounded-2xl bg-white p-6 shadow-sm">
-          <svg viewBox="0 0 160 160" className="h-40 w-40 shrink-0" role="img" aria-label={`${progressPercent}% of the way to your goal`}>
-            <circle cx="80" cy="80" r={RING_RADIUS} stroke="#f6e3dc" strokeWidth="14" fill="none" />
-            <circle
-              cx="80"
-              cy="80"
-              r={RING_RADIUS}
-              stroke="#c2410c"
-              strokeWidth="14"
-              fill="none"
-              strokeLinecap="round"
-              strokeDasharray={RING_CIRCUMFERENCE}
-              strokeDashoffset={RING_CIRCUMFERENCE * (1 - summary.progress)}
-              transform="rotate(-90 80 80)"
-            />
-            <text x="80" y="88" textAnchor="middle" fontSize="24" fontWeight="700" fill="#1f1f1f">
-              {progressPercent}%
-            </text>
-          </svg>
+          <div className="flex shrink-0 flex-col items-center">
+            <svg
+              viewBox="0 0 200 200"
+              className="h-48 w-48"
+              role="img"
+              aria-label={`${progressPercent}% of the way from ${startLabel} to ${goalLabel}`}
+            >
+              <circle cx="100" cy="100" r={RING_RADIUS} stroke="#f6e3dc" strokeWidth="16" fill="none" />
+              <circle
+                cx="100"
+                cy="100"
+                r={RING_RADIUS}
+                stroke="#c2410c"
+                strokeWidth="16"
+                fill="none"
+                strokeLinecap="round"
+                strokeDasharray={RING_CIRCUMFERENCE}
+                strokeDashoffset={RING_CIRCUMFERENCE * (1 - summary.progress)}
+                transform="rotate(-90 100 100)"
+              />
+              <text x="100" y="106" textAnchor="middle" fontSize="24" fontWeight="500" fill="#1f1f1f">
+                {progressPercent}%
+              </text>
+              <text x="100" y="12" textAnchor="middle" fontSize="12" fill="#6b6b66">
+                Start {startLabel}
+              </text>
+              <text x="100" y="196" textAnchor="middle" fontSize="12" fill="#6b6b66">
+                Goal {goalLabel}
+              </text>
+            </svg>
+            {kgLostLabel && (
+              <p className="mt-1 text-center text-sm text-foreground">
+                {kgLostLabel} · {kgToGoalLabel}
+              </p>
+            )}
+          </div>
           <div className="space-y-1">
             <p className="text-sm text-muted-foreground">Current weight</p>
             <p className="text-3xl font-bold text-foreground">{summary.latest ? formatKg(summary.latest.weightKg) : "—"}</p>
