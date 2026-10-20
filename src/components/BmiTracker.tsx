@@ -1,8 +1,10 @@
 import { useState } from "react";
 import type { FormEvent } from "react";
+import { Link } from "react-router-dom";
 import { CartesianGrid, Line, LineChart, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
+import { useTracker } from "@/hooks/useTracker";
 import { formatKg, isFutureDate, summarise, today } from "@/lib/bmi-tracker";
-import type { Entry, MessageTone, Profile } from "@/lib/bmi-tracker";
+import type { MessageTone, Profile } from "@/lib/bmi-tracker";
 
 const inputClass = "mt-1 w-full rounded-lg border border-terracotta-100 bg-white px-3 py-2 text-foreground";
 const buttonClass = "rounded-full bg-terracotta-500 px-5 py-2 font-medium text-white hover:opacity-90";
@@ -60,7 +62,7 @@ const ProfileForm = ({ initial, onSave }: ProfileFormProps) => {
 };
 
 interface EntryFormProps {
-  onAdd: (date: string, weightKg: number) => void;
+  onAdd: (date: string, weightKg: number) => Promise<boolean>;
 }
 
 const EntryForm = ({ onAdd }: EntryFormProps) => {
@@ -68,7 +70,7 @@ const EntryForm = ({ onAdd }: EntryFormProps) => {
   const [weight, setWeight] = useState("");
   const [error, setError] = useState("");
 
-  const submit = (e: FormEvent) => {
+  const submit = async (e: FormEvent) => {
     e.preventDefault();
     const kg = Number(weight);
     if (!date || !(kg > 0)) return;
@@ -77,8 +79,8 @@ const EntryForm = ({ onAdd }: EntryFormProps) => {
       return;
     }
     setError("");
-    onAdd(date, kg);
-    setWeight("");
+    const saved = await onAdd(date, kg);
+    if (saved) setWeight("");
   };
 
   return (
@@ -113,15 +115,8 @@ const EntryForm = ({ onAdd }: EntryFormProps) => {
 };
 
 const BmiTracker = () => {
-  const [profile, setProfile] = useState<Profile | null>(null);
-  const [entries, setEntries] = useState<Entry[]>([]);
+  const { signedIn, checking, loading, error, profile, entries, saveProfile, addEntry } = useTracker();
   const summary = summarise(profile, entries);
-
-  const addEntry = (date: string, weightKg: number) => {
-    setEntries((prev) =>
-      [...prev, { id: `${date}-${Date.now()}`, date, weightKg }].sort((a, b) => a.date.localeCompare(b.date)),
-    );
-  };
 
   const progressPercent = Math.round(summary.progress * 100);
   const startLabel = summary.startKg === undefined ? "—" : formatKg(summary.startKg);
@@ -140,99 +135,116 @@ const BmiTracker = () => {
         : `${formatKg(Math.abs(summary.kgFromGoal))} ${summary.kgFromGoal > 0 ? "above" : "below"} your goal`;
 
   return (
-    <div className="grid gap-6 md:grid-cols-[300px_1fr]">
-      <div className="space-y-6">
-        <div className="rounded-2xl bg-white p-6 shadow-sm">
-          <h3 className="mb-4 font-semibold text-foreground">Your details</h3>
-          <ProfileForm initial={profile} onSave={setProfile} />
+    <div className="space-y-6">
+      {!checking && !signedIn && (
+        <div className="rounded-2xl border border-terracotta-100 bg-white p-6 text-sm text-foreground">
+          <Link to="/login" className="font-medium text-terracotta-500 hover:underline">
+            Sign in
+          </Link>{" "}
+          to save your details and weigh-ins. Until then they are kept only until you reload this page.
         </div>
-        <div className="rounded-2xl bg-white p-6 shadow-sm">
-          <h3 className="mb-4 font-semibold text-foreground">Log your weight</h3>
-          <EntryForm onAdd={addEntry} />
-        </div>
-      </div>
+      )}
+      {loading && <p className="text-sm text-muted-foreground">Loading your tracker…</p>}
+      {error && (
+        <p role="alert" className="text-sm text-destructive">
+          {error}
+        </p>
+      )}
 
-      <div className="space-y-6">
-        <div className="flex flex-wrap items-center gap-8 rounded-2xl bg-white p-6 shadow-sm">
-          <div className="flex shrink-0 flex-col items-center">
-            <svg
-              viewBox="0 0 200 200"
-              className="h-48 w-48"
-              role="img"
-              aria-label={`${progressPercent}% of the way from ${startLabel} to ${goalLabel}`}
-            >
-              <circle cx="100" cy="100" r={RING_RADIUS} stroke="#f6e3dc" strokeWidth="16" fill="none" />
-              <circle
-                cx="100"
-                cy="100"
-                r={RING_RADIUS}
-                stroke="#c2410c"
-                strokeWidth="16"
-                fill="none"
-                strokeLinecap="round"
-                strokeDasharray={RING_CIRCUMFERENCE}
-                strokeDashoffset={RING_CIRCUMFERENCE * (1 - summary.progress)}
-                transform="rotate(-90 100 100)"
-              />
-              <text x="100" y="106" textAnchor="middle" fontSize="24" fontWeight="500" fill="#1f1f1f">
-                {progressPercent}%
-              </text>
-              <text x="100" y="12" textAnchor="middle" fontSize="12" fill="#6b6b66">
-                Start {startLabel}
-              </text>
-              <text x="100" y="196" textAnchor="middle" fontSize="12" fill="#6b6b66">
-                Goal {goalLabel}
-              </text>
-            </svg>
-            {changeLabel && (
-              <div className="mt-1 space-y-0.5 text-center text-sm text-foreground">
-                <p>{changeLabel}</p>
-                <p>{goalDistanceLabel}</p>
-              </div>
+      <div className="grid gap-6 md:grid-cols-[300px_1fr]">
+        <div className="space-y-6">
+          <div className="rounded-2xl bg-white p-6 shadow-sm">
+            <h3 className="mb-4 font-semibold text-foreground">Your details</h3>
+            <ProfileForm initial={profile} onSave={saveProfile} />
+          </div>
+          <div className="rounded-2xl bg-white p-6 shadow-sm">
+            <h3 className="mb-4 font-semibold text-foreground">Log your weight</h3>
+            <EntryForm onAdd={addEntry} />
+          </div>
+        </div>
+
+        <div className="space-y-6">
+          <div className="flex flex-wrap items-center gap-8 rounded-2xl bg-white p-6 shadow-sm">
+            <div className="flex shrink-0 flex-col items-center">
+              <svg
+                viewBox="0 0 200 200"
+                className="h-48 w-48"
+                role="img"
+                aria-label={`${progressPercent}% of the way from ${startLabel} to ${goalLabel}`}
+              >
+                <circle cx="100" cy="100" r={RING_RADIUS} stroke="#f6e3dc" strokeWidth="16" fill="none" />
+                <circle
+                  cx="100"
+                  cy="100"
+                  r={RING_RADIUS}
+                  stroke="#c2410c"
+                  strokeWidth="16"
+                  fill="none"
+                  strokeLinecap="round"
+                  strokeDasharray={RING_CIRCUMFERENCE}
+                  strokeDashoffset={RING_CIRCUMFERENCE * (1 - summary.progress)}
+                  transform="rotate(-90 100 100)"
+                />
+                <text x="100" y="106" textAnchor="middle" fontSize="24" fontWeight="500" fill="#1f1f1f">
+                  {progressPercent}%
+                </text>
+                <text x="100" y="12" textAnchor="middle" fontSize="12" fill="#6b6b66">
+                  Start {startLabel}
+                </text>
+                <text x="100" y="196" textAnchor="middle" fontSize="12" fill="#6b6b66">
+                  Goal {goalLabel}
+                </text>
+              </svg>
+              {changeLabel && (
+                <div className="mt-1 space-y-0.5 text-center text-sm text-foreground">
+                  <p>{changeLabel}</p>
+                  <p>{goalDistanceLabel}</p>
+                </div>
+              )}
+            </div>
+            <div className="space-y-1">
+              <p className="text-sm text-muted-foreground">Current weight</p>
+              <p className="text-3xl font-bold text-foreground">{summary.latest ? formatKg(summary.latest.weightKg) : "—"}</p>
+              <p className="text-sm text-muted-foreground">
+                BMI {summary.bmi ? summary.bmi.toFixed(1) : "—"}
+                {summary.category ? ` · ${summary.category}` : ""}
+              </p>
+            </div>
+          </div>
+
+          <div className={`rounded-2xl p-6 text-lg ${toneClass[summary.message.tone]}`}>{summary.message.text}</div>
+
+          <div className="rounded-2xl bg-white p-6 shadow-sm">
+            {entries.length === 0 ? (
+              <p className="py-16 text-center text-muted-foreground">Your progress chart appears after the first entry.</p>
+            ) : (
+              <ResponsiveContainer width="100%" height={260}>
+                <LineChart data={entries.map((e) => ({ date: e.date, kg: e.weightKg }))}>
+                  <CartesianGrid strokeDasharray="3 3" />
+                  <XAxis dataKey="date" fontSize={12} />
+                  <YAxis domain={["auto", "auto"]} fontSize={12} />
+                  <Tooltip />
+                  {profile && (
+                    <ReferenceLine
+                      y={profile.prePregnancyKg}
+                      stroke="#c2410c"
+                      strokeDasharray="4 4"
+                      label={{ value: "Before pregnancy", position: "insideTopRight", fontSize: 12 }}
+                    />
+                  )}
+                  {profile && (
+                    <ReferenceLine
+                      y={profile.desiredKg}
+                      stroke="#16a34a"
+                      strokeDasharray="4 4"
+                      label={{ value: "Goal", position: "insideBottomRight", fontSize: 12 }}
+                    />
+                  )}
+                  <Line type="monotone" dataKey="kg" stroke="#c2410c" strokeWidth={2} dot />
+                </LineChart>
+              </ResponsiveContainer>
             )}
           </div>
-          <div className="space-y-1">
-            <p className="text-sm text-muted-foreground">Current weight</p>
-            <p className="text-3xl font-bold text-foreground">{summary.latest ? formatKg(summary.latest.weightKg) : "—"}</p>
-            <p className="text-sm text-muted-foreground">
-              BMI {summary.bmi ? summary.bmi.toFixed(1) : "—"}
-              {summary.category ? ` · ${summary.category}` : ""}
-            </p>
-          </div>
-        </div>
-
-        <div className={`rounded-2xl p-6 text-lg ${toneClass[summary.message.tone]}`}>{summary.message.text}</div>
-
-        <div className="rounded-2xl bg-white p-6 shadow-sm">
-          {entries.length === 0 ? (
-            <p className="py-16 text-center text-muted-foreground">Your progress chart appears after the first entry.</p>
-          ) : (
-            <ResponsiveContainer width="100%" height={260}>
-              <LineChart data={entries.map((e) => ({ date: e.date, kg: e.weightKg }))}>
-                <CartesianGrid strokeDasharray="3 3" />
-                <XAxis dataKey="date" fontSize={12} />
-                <YAxis domain={["auto", "auto"]} fontSize={12} />
-                <Tooltip />
-                {profile && (
-                  <ReferenceLine
-                    y={profile.prePregnancyKg}
-                    stroke="#c2410c"
-                    strokeDasharray="4 4"
-                    label={{ value: "Before pregnancy", position: "insideTopRight", fontSize: 12 }}
-                  />
-                )}
-                {profile && (
-                  <ReferenceLine
-                    y={profile.desiredKg}
-                    stroke="#16a34a"
-                    strokeDasharray="4 4"
-                    label={{ value: "Goal", position: "insideBottomRight", fontSize: 12 }}
-                  />
-                )}
-                <Line type="monotone" dataKey="kg" stroke="#c2410c" strokeWidth={2} dot />
-              </LineChart>
-            </ResponsiveContainer>
-          )}
         </div>
       </div>
     </div>
