@@ -38,6 +38,9 @@ export function today() {
   return now.toISOString().slice(0, 10);
 }
 
+/** Oldest first. Entries with the same date keep the order they were added in. */
+export const sortEntries = (entries: Entry[]) => [...entries].sort((a, b) => a.date.localeCompare(b.date));
+
 /** YYYY-MM-DD strings compare correctly as text. */
 export const isFutureDate = (date: string, todayDate = today()) => date > todayDate;
 
