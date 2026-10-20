@@ -6,10 +6,33 @@ import { addWeighIn, loadTracker, saveProfileRow } from "@/lib/tracker-api";
 
 const LOAD_ERROR = "Couldn't load your tracker. Refresh the page to try again.";
 const SAVE_ERROR = "Couldn't save that. Check your connection and try again.";
+const GUEST_KEY = "becoming-you-guest-tracker";
+
+interface GuestData {
+  profile: Profile | null;
+  entries: Entry[];
+}
+
+const readGuest = (): GuestData => {
+  try {
+    const parsed = JSON.parse(localStorage.getItem(GUEST_KEY) ?? "null");
+    return { profile: parsed?.profile ?? null, entries: sortEntries(parsed?.entries ?? []) };
+  } catch {
+    return { profile: null, entries: [] };
+  }
+};
+
+const writeGuest = (data: GuestData) => {
+  try {
+    localStorage.setItem(GUEST_KEY, JSON.stringify(data));
+  } catch {
+    // Storage full or disabled: keep working in memory.
+  }
+};
 
 /**
- * Tracker data for the current visitor. Signed-in users load and save to Supabase.
- * Signed-out visitors keep their data in memory until the page reloads.
+ * Tracker data for the current visitor. Signed-in users load and save to the database.
+ * Signed-out visitors keep their data in this browser's localStorage.
  */
 export function useTracker() {
   // undefined while the session is being checked, null when signed out.
@@ -28,8 +51,9 @@ export function useTracker() {
   useEffect(() => {
     if (userId === undefined) return;
     if (userId === null) {
-      setProfile(null);
-      setEntries([]);
+      const guest = readGuest();
+      setProfile(guest.profile);
+      setEntries(guest.entries);
       setError(null);
       return;
     }
@@ -65,6 +89,8 @@ export function useTracker() {
           setError(SAVE_ERROR);
           return false;
         }
+      } else {
+        writeGuest({ ...readGuest(), profile: next });
       }
       setProfile(next);
       return true;
@@ -76,7 +102,10 @@ export function useTracker() {
     async (date: string, weightKg: number) => {
       setError(null);
       if (!userId) {
-        setEntries((prev) => sortEntries([...prev, { id: `${date}-${Date.now()}`, date, weightKg }]));
+        const guest = readGuest();
+        const next = sortEntries([...guest.entries, { id: `${date}-${Date.now()}`, date, weightKg }]);
+        writeGuest({ ...guest, entries: next });
+        setEntries(next);
         return true;
       }
       try {
