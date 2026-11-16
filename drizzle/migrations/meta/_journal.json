@@ -64,6 +64,13 @@
       "when": 1794845772298,
       "tag": "0008_extend_phase4_exercises",
       "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1794848029852,
+      "tag": "0009_apply_phase_exercise_updates",
+      "breakpoints": true
     }
   ]
 }
