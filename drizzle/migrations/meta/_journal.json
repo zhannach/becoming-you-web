@@ -36,6 +36,13 @@
       "when": 1792529184838,
       "tag": "0004_create_tracker_weigh_ins",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1792700000000,
+      "tag": "0005_extend_phase2_exercises",
+      "breakpoints": true
     }
   ]
 }
