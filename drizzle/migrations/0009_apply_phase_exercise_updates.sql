@@ -1,0 +1,1 @@
+COMMENT ON TABLE public.exercises IS 'Day-by-day postpartum recovery exercises, matched by day window and delivery type.';
