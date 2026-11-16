@@ -54,14 +54,14 @@
     {
       "idx": 7,
       "version": "7",
-      "when": 1792800000000,
+      "when": 1794845772297,
       "tag": "0007_extend_phase1_and_3_exercises",
       "breakpoints": true
     },
     {
       "idx": 8,
       "version": "7",
-      "when": 1793000000000,
+      "when": 1794845772298,
       "tag": "0008_extend_phase4_exercises",
       "breakpoints": true
     }
