@@ -50,6 +50,13 @@
       "when": 1794845772296,
       "tag": "0006_document_exercises_table",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1792800000000,
+      "tag": "0007_extend_phase1_and_3_exercises",
+      "breakpoints": true
     }
   ]
 }
