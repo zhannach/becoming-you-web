@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowLeft, ArrowRight, Loader2, MailCheck, X } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
+import { buildAppUrl } from "@/contexts/AuthContext";
 import { toast } from "sonner";
 import loginBg from "@/assets/login-bg.jpg";
 
@@ -13,7 +14,7 @@ const ForgotPasswordPage = () => {
   const sendResetEmail = async (targetEmail: string) => {
     setLoading(true);
     const { error } = await supabase.auth.resetPasswordForEmail(targetEmail.trim(), {
-      redirectTo: `${window.location.origin}/reset-password`,
+      redirectTo: buildAppUrl("/reset-password"),
     });
     setLoading(false);
 

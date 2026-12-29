@@ -3,8 +3,10 @@
 project_id = "ikwlnglbeuqrdbutbmkd"
 
 [auth]
-site_url = "http://localhost:8080"
+site_url = "https://zhannach.github.io/becoming-you-web"
 additional_redirect_urls = [
+  "https://zhannach.github.io/becoming-you-web/auth/callback",
+  "https://zhannach.github.io/becoming-you-web/reset-password",
   "http://localhost:8080/auth/callback",
   "http://localhost:8080/reset-password",
 ]

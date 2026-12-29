@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import { ArrowLeft, X, Eye, EyeOff, ArrowRight, Loader2, MailWarning } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
-import { sanitizeRedirect, useAuth } from "@/contexts/AuthContext";
+import { buildAppUrl, sanitizeRedirect, useAuth } from "@/contexts/AuthContext";
 import { toast } from "sonner";
 import loginBg from "@/assets/login-bg.jpg";
 
@@ -56,7 +56,7 @@ const LoginPage = () => {
   const handleResendVerification = async () => {
     if (resending || !email.trim()) return;
     setResending(true);
-    const callbackUrl = `${window.location.origin}/auth/callback?next=${encodeURIComponent(redirectTo)}`;
+    const callbackUrl = buildAppUrl(`/auth/callback?next=${encodeURIComponent(redirectTo)}`);
     const { error } = await supabase.auth.resend({
       type: "signup",
       email: email.trim(),

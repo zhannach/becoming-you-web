@@ -82,12 +82,12 @@ In Supabase Dashboard → **Authentication**:
    - Ensure **Confirm email** is ON.
    - Set **Minimum password length** to `8`.
 2. **URL Configuration**:
-   - **Site URL**: `http://localhost:8080` while developing (switch to your production domain, e.g. `https://becoming-you.vercel.app`, when live).
-   - **Redirect URLs**: Add both local and production callback URLs:
+   - **Site URL**: `https://zhannach.github.io/becoming-you-web`
+   - **Redirect URLs**: Add both deployed and local callback URLs:
+     - `https://zhannach.github.io/becoming-you-web/auth/callback`
+     - `https://zhannach.github.io/becoming-you-web/reset-password`
      - `http://localhost:8080/auth/callback`
      - `http://localhost:8080/reset-password`
-     - `https://YOUR_DOMAIN/auth/callback`
-     - `https://YOUR_DOMAIN/reset-password`
 
 ---
 
