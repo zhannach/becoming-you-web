@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { FormEvent } from "react";
 import { Link } from "react-router-dom";
 import { CartesianGrid, Line, LineChart, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
@@ -28,6 +28,12 @@ const ProfileForm = ({ initial, onSave }: ProfileFormProps) => {
   const [heightCm, setHeightCm] = useState(initial ? String(initial.heightCm) : "");
   const [prePregnancyKg, setPrePregnancyKg] = useState(initial ? String(initial.prePregnancyKg) : "");
   const [desiredKg, setDesiredKg] = useState(initial ? String(initial.desiredKg) : "");
+
+  useEffect(() => {
+    setHeightCm(initial ? String(initial.heightCm) : "");
+    setPrePregnancyKg(initial ? String(initial.prePregnancyKg) : "");
+    setDesiredKg(initial ? String(initial.desiredKg) : "");
+  }, [initial]);
 
   const submit = (e: FormEvent) => {
     e.preventDefault();
@@ -138,10 +144,10 @@ const BmiTracker = () => {
     <div className="space-y-6">
       {!checking && !signedIn && (
         <div className="rounded-2xl border border-terracotta-100 bg-white p-6 text-sm text-foreground">
-          <Link to="/login" className="font-medium text-terracotta-500 hover:underline">
+          <Link to="/login" state={{ from: "/tracker" }} className="font-medium text-terracotta-500 hover:underline">
             Sign in
           </Link>{" "}
-          to save your details and weigh-ins. Until then they are kept only until you reload this page.
+          to back up and sync your details and weigh-ins across devices. Until then they are saved in this browser and will sync automatically when you sign in.
         </div>
       )}
       {loading && <p className="text-sm text-muted-foreground">Loading your tracker…</p>}

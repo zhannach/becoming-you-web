@@ -4,8 +4,12 @@ import { ArrowRight, Check, DollarSign, LogOut, MapPin, Pencil, RefreshCw, X } f
 import Layout from "@/components/Layout";
 import SessionDetailSheet from "@/components/SessionDetailSheet";
 import CancelDialog from "@/components/CancelDialog";
+import EditProfileDialog from "@/components/EditProfileDialog";
+import { useAuth } from "@/contexts/AuthContext";
 import { useCheckout } from "@/contexts/CheckoutContext";
 import { supabase } from "@/integrations/supabase/client";
+import { loadUserProfile, saveUserProfile, type UserProfile } from "@/lib/profile-api";
+import { toast } from "sonner";
 import { format, parseISO, isToday, isFuture, isPast } from "date-fns";
 
 interface Booking {
@@ -35,11 +39,17 @@ const formatTime = (time: string) => {
 
 const AccountPage = () => {
   const navigate = useNavigate();
+  const { user, signOut } = useAuth();
   const { openBooking } = useCheckout();
-  const [user, setUser] = useState<{ email: string } | null>(null);
   const [bookings, setBookings] = useState<Booking[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [profile, setProfile] = useState<UserProfile>({
+    firstName: (user?.user_metadata?.first_name as string) || "",
+    lastName: (user?.user_metadata?.last_name as string) || "",
+    practiceType: (user?.user_metadata?.practice_type as string) || "",
+    phone: (user?.user_metadata?.phone as string) || "",
+  });
 
+  const [editProfileOpen, setEditProfileOpen] = useState(false);
   const [detailOpen, setDetailOpen] = useState(false);
   const [selectedBooking, setSelectedBooking] = useState<Booking | null>(null);
   const [cancelOpen, setCancelOpen] = useState(false);
@@ -55,30 +65,45 @@ const AccountPage = () => {
   }, []);
 
   useEffect(() => {
-    const checkAuth = async () => {
-      const { data: { user: u } } = await supabase.auth.getUser();
-      if (!u) {
-        navigate("/login");
-        return;
-      }
-      setUser({ email: u.email || "" });
-      setLoading(false);
-    };
-    checkAuth();
+    if (!user) return;
     fetchBookings();
-  }, [navigate, fetchBookings]);
+
+    loadUserProfile(user.id)
+      .then((row) => {
+        if (row) {
+          setProfile(row);
+        }
+      })
+      .catch(() => {
+        // Keep metadata fallback if profiles row isn't present yet.
+      });
+  }, [user, fetchBookings]);
+
+  const handleSaveProfile = async (next: UserProfile) => {
+    if (!user) return false;
+    try {
+      await saveUserProfile(user.id, next);
+      setProfile(next);
+      toast.success("Profile updated!");
+      return true;
+    } catch {
+      toast.error("Couldn't save your profile. Please try again.");
+      return false;
+    }
+  };
 
   const handleLogout = async () => {
-    await supabase.auth.signOut();
+    await signOut();
     navigate("/");
   };
 
-  if (loading) return <Layout><div className="min-h-screen" /></Layout>;
+  const fullName = [profile.firstName, profile.lastName].filter(Boolean).join(" ").trim();
+  const displayName = fullName || user?.email?.split("@")[0] || "there";
+  const initials =
+    profile.firstName && profile.lastName
+      ? `${profile.firstName[0]}${profile.lastName[0]}`.toUpperCase()
+      : displayName.slice(0, 2).toUpperCase();
 
-  const initials = user?.email ? user.email.slice(0, 2).toUpperCase() : "??";
-  const name = user?.email?.split("@")[0] || "there";
-
-  const now = new Date();
   const upcoming = bookings.filter((b) => {
     const d = parseISO(b.date);
     return isFuture(d) || isToday(d);
@@ -98,17 +123,24 @@ const AccountPage = () => {
                 </div>
                 <div>
                   <p className="font-serif italic text-2xl text-foreground">{getGreeting()}</p>
-                  <h1 className="text-lg font-bold uppercase tracking-wider text-foreground">{name}</h1>
+                  <h1 className="text-lg font-bold uppercase tracking-wider text-foreground">{displayName}</h1>
+                  {user?.email && <p className="text-xs text-muted-foreground mt-0.5 break-all">{user.email}</p>}
                 </div>
               </div>
 
               <div className="space-y-2">
-                <button className="text-[10px] uppercase tracking-widest text-muted-foreground font-medium flex items-center gap-2 py-1 hover:text-foreground transition-colors">
+                <button
+                  type="button"
+                  onClick={() => setEditProfileOpen(true)}
+                  className="text-[10px] uppercase tracking-widest text-muted-foreground font-medium flex items-center gap-2 py-1 hover:text-foreground transition-colors"
+                >
                   <Pencil className="w-3 h-3" /> Edit profile
                 </button>
-                <button className="text-[10px] uppercase tracking-widest text-muted-foreground font-medium flex items-center gap-2 py-1 hover:text-foreground transition-colors">
-                  <Pencil className="w-3 h-3" /> Manage cards
-                </button>
+                {profile.practiceType && (
+                  <p className="text-[10px] uppercase tracking-widest text-muted-foreground pt-1">
+                    Practice: <span className="text-foreground font-medium">{profile.practiceType}</span>
+                  </p>
+                )}
               </div>
 
               <div className="border-t border-border pt-6 space-y-5">
@@ -282,6 +314,12 @@ const AccountPage = () => {
         </div>
       </section>
 
+      <EditProfileDialog
+        open={editProfileOpen}
+        onOpenChange={setEditProfileOpen}
+        initial={profile}
+        onSave={handleSaveProfile}
+      />
       <SessionDetailSheet
         open={detailOpen}
         onOpenChange={setDetailOpen}
