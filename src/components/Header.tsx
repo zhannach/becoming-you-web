@@ -1,21 +1,30 @@
 import { useState } from "react";
-import { Link, useLocation } from "react-router-dom";
-import { Menu, X, User } from "lucide-react";
-import { useCheckout } from "@/contexts/CheckoutContext";
+import { Link, useLocation, useNavigate } from "react-router-dom";
+import { LogOut, Menu, User, X } from "lucide-react";
+import { useAuth } from "@/contexts/AuthContext";
 
 const navLinks = [
   { label: "GUIDES", path: "/guides" },
   { label: "TRACKER", path: "/tracker" },
   { label: "BEYOND RECOVERY", path: "/beyond-recovery" },
   { label: "PRICING", path: "/join" },
-  
   { label: "FAQ", path: "/faq" },
 ];
 
 const Header = () => {
   const [menuOpen, setMenuOpen] = useState(false);
   const location = useLocation();
-  const { openBooking } = useCheckout();
+  const navigate = useNavigate();
+  const { user, loading, signOut } = useAuth();
+
+  const firstName = (user?.user_metadata?.first_name as string | undefined)?.trim();
+  const accountLabel = firstName || "Account";
+
+  const handleSignOut = async () => {
+    setMenuOpen(false);
+    await signOut();
+    navigate("/");
+  };
 
   return (
     <header className="sticky top-0 left-0 right-0 z-50 backdrop-blur-md bg-white/90 shadow-sm animate-slide-down">
@@ -41,13 +50,41 @@ const Header = () => {
         </nav>
 
         <div className="flex items-center gap-3">
-          <Link
-            to="/account"
-            className="hidden md:flex items-center gap-1 text-sm font-medium text-foreground hover:text-terracotta-500 transition-colors"
-          >
-            <User className="w-4 h-4" />
-            Account
-          </Link>
+          {!loading && user ? (
+            <>
+              <Link
+                to="/account"
+                className="hidden md:flex items-center gap-1.5 text-sm font-medium text-foreground hover:text-terracotta-500 transition-colors"
+              >
+                <User className="w-4 h-4" />
+                {accountLabel}
+              </Link>
+              <button
+                type="button"
+                onClick={handleSignOut}
+                className="hidden md:inline-flex items-center gap-1 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
+                aria-label="Log out"
+              >
+                <LogOut className="w-4 h-4" />
+              </button>
+            </>
+          ) : !loading ? (
+            <>
+              <Link
+                to="/login"
+                className="hidden md:inline-flex text-sm font-medium text-foreground hover:text-terracotta-500 transition-colors"
+              >
+                Log in
+              </Link>
+              <Link
+                to="/register"
+                className="hidden md:inline-flex border border-foreground/20 text-foreground px-4 py-1.5 rounded-full text-sm font-medium hover:border-terracotta-500 hover:text-terracotta-500 transition-colors"
+              >
+                Sign up
+              </Link>
+            </>
+          ) : null}
+
           <Link
             to="/journey"
             className="hidden md:inline-flex bg-terracotta-500 text-white px-6 py-2 rounded-full text-sm font-medium hover:bg-terracotta-600 transition-all duration-300"
@@ -77,13 +114,43 @@ const Header = () => {
             </Link>
           ))}
           <div className="pt-4 border-t border-border space-y-3">
-            <Link
-              to="/account"
-              onClick={() => setMenuOpen(false)}
-              className="block text-sm font-medium text-foreground"
-            >
-              Account
-            </Link>
+            {user ? (
+              <>
+                <Link
+                  to="/account"
+                  onClick={() => setMenuOpen(false)}
+                  className="flex items-center gap-2 text-sm font-medium text-foreground"
+                >
+                  <User className="w-4 h-4" />
+                  {accountLabel}
+                </Link>
+                <button
+                  type="button"
+                  onClick={handleSignOut}
+                  className="flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-foreground"
+                >
+                  <LogOut className="w-4 h-4" />
+                  Log out
+                </button>
+              </>
+            ) : (
+              <div className="flex items-center gap-4">
+                <Link
+                  to="/login"
+                  onClick={() => setMenuOpen(false)}
+                  className="text-sm font-medium text-foreground hover:text-terracotta-500"
+                >
+                  Log in
+                </Link>
+                <Link
+                  to="/register"
+                  onClick={() => setMenuOpen(false)}
+                  className="text-sm font-medium text-terracotta-500 hover:underline"
+                >
+                  Sign up
+                </Link>
+              </div>
+            )}
             <Link
               to="/journey"
               onClick={() => setMenuOpen(false)}
