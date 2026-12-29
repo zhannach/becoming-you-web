@@ -1,4 +1,5 @@
 import { supabase } from "@/integrations/supabase/client";
+import { sortEntries } from "@/lib/bmi-tracker";
 import type { Entry, Profile } from "@/lib/bmi-tracker";
 
 // Health data. Row-level security limits every query to the signed-in account.
@@ -78,4 +79,38 @@ export async function addWeighIn(userId: string, date: string, weightKg: number)
     .single();
   if (error) throw error;
   return entryFromRow(data);
+}
+
+/**
+ * Merges guest localStorage tracker data into the user's Supabase account without
+ * overwriting an existing remote profile or duplicating already-synced weigh-ins.
+ */
+export async function syncGuestTracker(userId: string, guest: TrackerData): Promise<TrackerData> {
+  const remote = await loadTracker(userId);
+  let mergedProfile = remote.profile;
+  const mergedEntries = [...remote.entries];
+
+  if (!remote.profile && guest.profile) {
+    await saveProfileRow(userId, guest.profile);
+    mergedProfile = guest.profile;
+  }
+
+  if (guest.entries.length > 0) {
+    const existingKeys = new Set(remote.entries.map((e) => `${e.date}:${e.weightKg}`));
+    const missing = guest.entries.filter((e) => !existingKeys.has(`${e.date}:${e.weightKg}`));
+
+    if (missing.length > 0) {
+      const { data, error } = await supabase
+        .from("weigh_ins")
+        .insert(missing.map((e) => ({ user_id: userId, entry_date: e.date, weight_kg: e.weightKg })))
+        .select("id, entry_date, weight_kg");
+      if (error) throw error;
+      mergedEntries.push(...(data ?? []).map(entryFromRow));
+    }
+  }
+
+  return {
+    profile: mergedProfile,
+    entries: sortEntries(mergedEntries),
+  };
 }

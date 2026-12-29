@@ -4,6 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { AuthProvider, sanitizeRedirect } from "@/contexts/AuthContext";
 import ProtectedRoute from "@/components/ProtectedRoute";
 import LoginPage from "@/pages/LoginPage";
+import { normalizeWorkoutDays } from "@/lib/workout-days-api";
 
 const mockAuth = vi.hoisted(() => ({
   getSession: vi.fn(),
@@ -46,6 +47,16 @@ describe("sanitizeRedirect", () => {
     expect(sanitizeRedirect("/\\evil.example")).toBe("/account");
     expect(sanitizeRedirect("", "/home")).toBe("/home");
     expect(sanitizeRedirect(null)).toBe("/account");
+  });
+});
+
+describe("normalizeWorkoutDays", () => {
+  it("deduplicates, filters invalid dates, and sorts chronologically", () => {
+    expect(normalizeWorkoutDays(["2026-11-03", "invalid", "2026-11-01", "2026-11-03", 42])).toEqual([
+      "2026-11-01",
+      "2026-11-03",
+    ]);
+    expect(normalizeWorkoutDays(null)).toEqual([]);
   });
 });
 
