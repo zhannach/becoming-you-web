@@ -12,7 +12,7 @@ const Index = () => {
         loop
         playsInline
         className="absolute inset-0 w-full h-full object-cover"
-        src="/hero-video.mp4"
+        src={`${import.meta.env.BASE_URL}hero-video.mp4`}
       />
       <div className="absolute inset-0 bg-coral-500/25" />
       <div className="relative z-10 text-center px-6">

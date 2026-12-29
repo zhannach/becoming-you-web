@@ -28,6 +28,20 @@ export function sanitizeRedirect(target: string | null | undefined, fallback = "
   return trimmed;
 }
 
+/**
+ * Builds an absolute URL to a route in this app, respecting Vite's BASE_URL
+ * (e.g. "/" locally or "/becoming-you-web/" on GitHub Pages).
+ */
+export function buildAppUrl(
+  path: string,
+  origin = window.location.origin,
+  baseUrl = import.meta.env.BASE_URL || "/",
+): string {
+  const cleanBase = baseUrl.replace(/\/+$/, "");
+  const cleanPath = path.startsWith("/") ? path : `/${path}`;
+  return `${origin}${cleanBase}${cleanPath}`;
+}
+
 export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const [session, setSession] = useState<Session | null>(null);
   const [loading, setLoading] = useState(true);

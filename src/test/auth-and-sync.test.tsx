@@ -1,7 +1,7 @@
 import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { AuthProvider, sanitizeRedirect } from "@/contexts/AuthContext";
+import { AuthProvider, buildAppUrl, sanitizeRedirect } from "@/contexts/AuthContext";
 import ProtectedRoute from "@/components/ProtectedRoute";
 import LoginPage from "@/pages/LoginPage";
 import { normalizeWorkoutDays } from "@/lib/workout-days-api";
@@ -47,6 +47,17 @@ describe("sanitizeRedirect", () => {
     expect(sanitizeRedirect("/\\evil.example")).toBe("/account");
     expect(sanitizeRedirect("", "/home")).toBe("/home");
     expect(sanitizeRedirect(null)).toBe("/account");
+  });
+});
+
+describe("buildAppUrl", () => {
+  it("builds root and subpath URLs cleanly", () => {
+    expect(buildAppUrl("/auth/callback", "http://localhost:8080", "/")).toBe(
+      "http://localhost:8080/auth/callback",
+    );
+    expect(
+      buildAppUrl("/auth/callback?next=%2Ftracker", "https://zhannach.github.io", "/becoming-you-web/"),
+    ).toBe("https://zhannach.github.io/becoming-you-web/auth/callback?next=%2Ftracker");
   });
 });
 
