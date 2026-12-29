@@ -1,6 +1,6 @@
 # Architecture rules
 - Keep the educational postpartum accordion in a dedicated homepage component, separate from the shared footer, so other pages do not repeat the guide.
-- Store exercise demonstration video IDs, source attribution, and start offsets with each exercise in Lovable Cloud, and render them through the shared ExerciseVideo component using YouTube privacy-enhanced embeds; this keeps demonstrations editable without changing page code.
+- Store exercise demonstration video IDs, source attribution, and start offsets with each exercise in Supabase, and render them through the shared ExerciseVideo component using YouTube privacy-enhanced embeds; this keeps demonstrations editable without changing page code.
 ## Agent skills
 
 ### Issue tracker

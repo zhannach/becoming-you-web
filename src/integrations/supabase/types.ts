@@ -110,6 +110,36 @@ export type Database = {
         }
         Relationships: []
       }
+      profiles: {
+        Row: {
+          created_at: string
+          first_name: string
+          last_name: string
+          phone: string
+          practice_type: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          first_name?: string
+          last_name?: string
+          phone?: string
+          practice_type?: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          first_name?: string
+          last_name?: string
+          phone?: string
+          practice_type?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       tracker_profiles: {
         Row: {
           desired_kg: number
@@ -155,6 +185,24 @@ export type Database = {
           id?: string
           user_id?: string
           weight_kg?: number
+        }
+        Relationships: []
+      }
+      workout_days: {
+        Row: {
+          created_at: string
+          entry_date: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          entry_date: string
+          user_id?: string
+        }
+        Update: {
+          created_at?: string
+          entry_date?: string
+          user_id?: string
         }
         Relationships: []
       }
